@@ -287,3 +287,7 @@ M.Sc. Data Science and Business Analysis
 
 </p>
 <img width="1331" height="741" alt="Screenshot 2026-12-03 115313" src="https://github.com/user-attachments/assets/9c625044-11ef-4719-9ab5-de58603f24fd" />
+<img width="1235" height="709" alt="Screenshot 2026-12-03 115341" src="https://github.com/user-attachments/assets/1152908a-e529-47ec-a75c-fdc77b69f847" />
+<img width="1326" height="763" alt="Screenshot 2026-12-03 115356" src="https://github.com/user-attachments/assets/9a52ff42-910b-4900-ad3f-d574c446806e" />
+
+
