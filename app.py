@@ -587,24 +587,57 @@ with tab_batch:
                         "ML_Predicted_Churn": predicted_labels
                     })
 
-                    # Attach business risk labels when the notebook 08 output is present.
-                    if customer_segmentation is not None and ID_COLUMN in customer_segmentation.columns:
-                        possible_business_col = next(
-                            (c for c in ["Business_Risk_Category", "Business_Risk_Category_x"]
-                             if c in customer_segmentation.columns),
-                            None
-                        )
-                        if possible_business_col:
-                            business_lookup = customer_segmentation[[ID_COLUMN, possible_business_col]].drop_duplicates(ID_COLUMN)
-                            results = results.merge(
-                                business_lookup,
-                                on=ID_COLUMN,
-                                how="left"
-                            )
-                            results.rename(
-                                columns={possible_business_col: "Business_Risk_Category"},
-                                inplace=True
-                            )
+                    
+# Attach business risk labels when matching historical customer IDs exist.
+if (
+    customer_segmentation is not None
+    and ID_COLUMN in customer_segmentation.columns
+):
+    possible_business_col = next(
+        (
+            col for col in [
+                "Business_Risk_Category",
+                "Business_Risk_Category_x"
+            ]
+            if col in customer_segmentation.columns
+        ),
+        None
+    )
+
+    if possible_business_col:
+        business_lookup = (
+            customer_segmentation[
+                [ID_COLUMN, possible_business_col]
+            ]
+            .drop_duplicates(subset=ID_COLUMN)
+        )
+
+        results = results.merge(
+            business_lookup,
+            on=ID_COLUMN,
+            how="left"
+        )
+
+        results.rename(
+            columns={
+                possible_business_col: "Business_Risk_Category"
+            },
+            inplace=True
+        )
+
+        # Clearly identify customers without historical business-risk labels.
+        results["Business_Risk_Category"] = (
+            results["Business_Risk_Category"]
+            .fillna("Not Available - New Customer")
+        )
+    else:
+        results["Business_Risk_Category"] = (
+            "Not Available - No Business Risk Mapping"
+        )
+else:
+    results["Business_Risk_Category"] = (
+        "Not Available - No Historical Segmentation"
+    )
 
                     st.success("Batch prediction completed!")
                     st.dataframe(results.head(100), use_container_width=True)
