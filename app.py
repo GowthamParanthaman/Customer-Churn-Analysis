@@ -639,18 +639,18 @@ with tab_batch:
                     "Not Available - No Historical Segmentation"
                 )
 
-                    st.success("Batch prediction completed!")
-                    st.dataframe(results.head(100), use_container_width=True)
+            st.success("Batch prediction completed!")
+            st.dataframe(results.head(100), use_container_width=True)
 
-                    high_risk = results[results["ML_Risk_Category"] == "High Risk"].copy()
-                    st.subheader("Batch prediction summary")
-                    b1, b2, b3 = st.columns(3)
-                    b1.metric("Customers scored", f"{len(results):,}")
-                    b2.metric("High-risk customers", f"{len(high_risk):,}")
-                    b3.metric(
-                        "High-risk share",
-                        format_percent(len(high_risk) / len(results) * 100 if len(results) else 0)
-                    )
+            high_risk = results[results["ML_Risk_Category"] == "High Risk"].copy()
+            st.subheader("Batch prediction summary")
+            b1, b2, b3 = st.columns(3)
+            b1.metric("Customers scored", f"{len(results):,}")
+            b2.metric("High-risk customers", f"{len(high_risk):,}")
+            b3.metric(
+                "High-risk share",
+                format_percent(len(high_risk) / len(results) * 100 if len(results) else 0)
+            )
 
                     full_csv = results.to_csv(index=False).encode("utf-8")
                     high_csv = high_risk.to_csv(index=False).encode("utf-8")
