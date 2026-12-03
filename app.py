@@ -21,18 +21,23 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
 BASE_DIR = Path(__file__).resolve().parent
+
+# All project files are currently in the GitHub root directory.
 DATASET_PATHS = [
+    BASE_DIR / "telco_churn_cleaned.csv",
     BASE_DIR / "dataset" / "processed" / "telco_churn_cleaned.csv",
-    BASE_DIR.parent / "dataset" / "processed" / "telco_churn_cleaned.csv",
 ]
+
 MODEL_PATHS = [
+    BASE_DIR / "customer_churn_final_model.pkl",
+    BASE_DIR / "customer_churn_random_forest.pkl",
     BASE_DIR / "models" / "customer_churn_final_model.pkl",
     BASE_DIR / "models" / "customer_churn_random_forest.pkl",
-    BASE_DIR.parent / "models" / "customer_churn_final_model.pkl",
-    BASE_DIR.parent / "models" / "customer_churn_random_forest.pkl",
 ]
-REPORT_DIRS = [BASE_DIR / "reports", BASE_DIR.parent / "reports"]
+
+REPORT_DIRS = [BASE_DIR, BASE_DIR / "reports"]
 
 NUMERIC_COLUMNS = ["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]
 TARGET_COLUMN = "Churn"
@@ -43,6 +48,7 @@ RISK_COLORS = {
     "Medium Risk": "#E6A23C",
     "High Risk": "#D9534F"
 }
+
 
 
 # ============================================================
