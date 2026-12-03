@@ -1,0 +1,29 @@
+
+CUSTOMER CHURN ANALYSIS
+PHASE 2 - DATA QUALITY REPORT
+
+Dataset: IBM Telco Customer Churn
+
+Original Shape: (7043, 21)
+Cleaned Shape: (7043, 21)
+
+DATA CLEANING:
+Blank TotalCharges identified: 11
+Blank TotalCharges handled: 11
+TotalCharges converted to numeric.
+
+DATA VALIDATION:
+Missing Values: 0
+Duplicate Rows: 0
+Duplicate IDs: 0
+
+FINAL DATASET:
+Records: 7043
+Columns: 21
+
+DATABASE:
+PostgreSQL
+Database: customer_churn_db
+Table: customers
+
+STATUS: Python cleaning completed.

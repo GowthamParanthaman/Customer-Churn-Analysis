@@ -1,0 +1,6 @@
+Input,Value,Unit
+Number of customers contacted,,customers
+Expected incremental retention rate,,"decimal, e.g. 0.05"
+Monthly contribution margin per retained customer,,currency/customer/month
+Expected retained months,,months
+Retention cost per contacted customer,,currency/customer

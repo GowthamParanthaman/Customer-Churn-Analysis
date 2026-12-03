@@ -1,0 +1,5 @@
+Method,Segment,Customers,Actual_Churners,Observed_Churn_Rate_Pct,Overall_Churn_Rate_Pct,Lift_vs_Overall,Recommended_Action,Evidence
+ML Risk,High Risk,2356,1337,56.75,26.54,2.14,Place in the priority outreach queue; verify the customer's actual concern before choosing an intervention.,"Observed churn above dataset baseline; association, not causation"
+Business Risk,High Risk,3552,1621,45.64,26.54,1.72,"Prioritize a human retention review. Contact the customer, identify the concern, and offer a relevant service or plan review.","Observed churn above dataset baseline; association, not causation"
+Attribute: OnlineSecurity,No,3498,1461,41.77,26.54,1.57,Test a clear explanation or trial of online security options; measure uptake and later churn.,"Observed churn above dataset baseline; association, not causation"
+Attribute: TechSupport,No,3473,1446,41.64,26.54,1.57,Offer an easy support check-in and troubleshooting path; measure resolution and later churn.,"Observed churn above dataset baseline; association, not causation"
