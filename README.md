@@ -286,3 +286,4 @@ M.Sc. Data Science and Business Analysis
 **Built to transform customer data into actionable business insights.**
 
 </p>
+<img width="1331" height="741" alt="Screenshot 2026-12-03 115313" src="https://github.com/user-attachments/assets/9c625044-11ef-4719-9ab5-de58603f24fd" />
